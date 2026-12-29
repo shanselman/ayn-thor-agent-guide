@@ -14,9 +14,12 @@ Read `README.md` in this folder for commands, tables and background. This file i
 - Get approval before deleting. Check each file against the archive first.
 - Get apps from their official sources. Apply firmware only through the device's own updater.
 - Tell the user before you drive the screen, and when it's safe to unplug.
+- Don't use the Thor's built-in root service (`PServerBinder`) unless the user agrees. Prefer each app's own setup.
 - Keep API keys, serial numbers and network paths out of anything you publish.
 
 ## Procedure
+
+For a new device, check whether a released version of [tShop](https://github.com/tshop-app/tshop) can set up the emulators, and offer it to the user. Don't reinstall emulators that are already configured.
 
 1. **Connect.** Confirm `adb devices` shows `device`. Record the screen timeout and stay-awake values, then extend them.
 2. **Find the displays.** Get logical IDs from `dumpsys activity activities` for `input`, and physical IDs from `dumpsys SurfaceFlinger --display-id` for `screencap`. Take a screenshot of each screen to confirm.

@@ -7,6 +7,7 @@ It doesn't replace the community guides. For choosing emulators and general setu
 - [Cocoon documentation](https://cocoon-shell.com/wiki/getting-started) for the launcher used here
 - [handholder](https://github.com/viticci/handholder), an agent skill for Android handhelds that we relied on for Cocoon
 - Retro Game Corps and RetroHandheldHQ for Thor and dual-screen guides
+- [tShop](https://github.com/tshop-app/tshop), an app store for the Thor and other Android handhelds; see [Consider tShop](#consider-tshop)
 
 **Using an agent?** Point it at [SKILL.md](SKILL.md).
 
@@ -19,6 +20,7 @@ It doesn't replace the community guides. For choosing emulators and general setu
 - [The short version](#the-short-version)
 - [Connect and stay connected](#connect-and-stay-connected)
 - [Install the apps](#install-the-apps)
+- [Consider tShop](#consider-tshop)
 - [Copy the games](#copy-the-games)
 - [Install RetroArch cores](#install-retroarch-cores)
 - [Set up Cocoon](#set-up-cocoon)
@@ -35,7 +37,7 @@ It doesn't replace the community guides. For choosing emulators and general setu
 
 1. Install the emulators and Cocoon from their official sources.
 2. Copy games into folders named the way Cocoon expects, such as `snes` and `psx`.
-3. Install RetroArch cores **from inside RetroArch**. Copying them over `adb` doesn't work.
+3. Install RetroArch cores **from inside RetroArch**. A plain `adb push` can't put them where they need to go.
 4. Add each platform in Cocoon, then rescan. A rescan alone can skip platforms you haven't added.
 5. Launch one game per system **from Cocoon** before you scrape artwork or delete anything.
 
@@ -68,6 +70,19 @@ adb shell settings put global stay_on_while_plugged_in 3
 NetherSX2 uses AetherSX2's package name, `xyz.aethersx2.android`, so Cocoon calls it AetherSX2. Open each app once before configuring it.
 
 Apply firmware only through the Thor's own updater.
+
+## Consider tShop
+
+[tShop](https://github.com/tshop-app/tshop) installs and updates handheld apps, including Cocoon, RetroArch, PPSSPP and many dual-screen apps. It doesn't provide games.
+
+Its `main` branch can also set up emulators as it installs them: game folders, BIOS files, controls, and a starter set of RetroArch cores. That covers much of this guide. As of December 29, 2026, it was too new to be in a release (the latest was v0.6.1), and [its testing was still in progress](https://github.com/tshop-app/tshop/issues/151). Check the release notes for auto-configuration before relying on it.
+
+We read the code but haven't run it. From the code:
+
+- **It's meant for new installs.** Updating an app leaves its settings alone.
+- **Don't reinstall a RetroArch you've already set up** just to get this. It writes a new `retroarch.cfg`. Back up first if you do.
+- **Check TurboGrafx-16.** tShop installs Beetle PCE, and Cocoon defaults to Beetle PCE FAST. Install the FAST core, or change the player in Cocoon.
+- **You still need to set up Cocoon** and add your platforms.
 
 ## Copy the games
 
@@ -117,7 +132,7 @@ RetroArch needs a "core", a plug-in for each system. **Install them inside Retro
 
 Match the core to the player Cocoon shows for that platform. Similar names are easy to confuse: Snes9x has several older versions, and Genesis Plus GX has a "Wide" one.
 
-### Why copying cores doesn't work
+### Why `adb push` doesn't work
 
 Cocoon tells RetroArch to load cores from RetroArch's private folder:
 
@@ -125,9 +140,17 @@ Cocoon tells RetroArch to load cores from RetroArch's private folder:
 /data/data/com.retroarch.aarch64/cores/
 ```
 
-`adb` can't write there without root. We copied cores to `/sdcard/RetroArch/cores` instead. They looked installed, but Cocoon's launches never used them, and games opened to a black screen.
+A normal `adb` shell can't write there. We copied cores to `/sdcard/RetroArch/cores` instead. They looked installed, but Cocoon's launches never used them, and games opened to a black screen.
 
 Pointing RetroArch at the shared folder isn't a way around it. Since November 7, 2026, RetroArch builds [refuse cores outside the app's own folders](https://github.com/libretro/RetroArch/commit/d94f129883).
+
+### The Thor's built-in root service
+
+The Core Downloader isn't the only possible route. According to [tShop's research](https://github.com/tshop-app/tshop/blob/main/specs/97-ayn-root-research.md), stock Thor firmware has a service called `PServerBinder` that runs commands as root for any app that asks. tShop uses it to put cores in the private folder. We didn't know about it during our setup and haven't tested it.
+
+We still suggest the Core Downloader. It's RetroArch's own method, and a mistake made as root can break an app or lose data.
+
+**This is also a security risk.** If any app can use the service, any app you install could take full control of the device. Only install apps you trust.
 
 ### If an agent is driving the Core Downloader
 
@@ -367,6 +390,7 @@ We forgot to record ours and had to pick a timeout.
 
 - **Launched directly, not from Cocoon:** Game Boy Color, Game Boy Advance, NES, Nintendo 64, TurboGrafx-16, Neo Geo
 - **Not launched at all:** Dreamcast, PS2, PSP, Master System, Game Gear, 32X
+- tShop, or the Thor's built-in root service
 - Long play sessions, save states, controller remapping, or performance
 - Any other Thor, firmware or launcher
 
