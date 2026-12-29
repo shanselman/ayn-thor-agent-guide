@@ -25,6 +25,7 @@ It doesn't replace the community guides. For choosing emulators and general setu
 - [Install RetroArch cores](#install-retroarch-cores)
 - [Set up Cocoon](#set-up-cocoon)
 - [Set up DS and 3DS](#set-up-ds-and-3ds)
+- [Set up PS2](#set-up-ps2)
 - [Control both screens](#control-both-screens)
 - [Fix a black screen](#fix-a-black-screen)
 - [PlayStation discs](#playstation-discs)
@@ -224,7 +225,28 @@ These systems use both of the Thor's screens, with touch on the bottom one. We n
 
 Then [add both platforms in Cocoon](#add-platforms-then-rescan) and rescan. Cocoon chose the right emulator for each.
 
-We launched a few DS games, and 3DS only with a free homebrew app.
+### 3DS microphone popups
+
+Super Mario 3D Land asks for the microphone at startup. If you say no, Azahar shows a second popup. To turn the microphone off, close Azahar and set `input_type = 1` in `config.ini`. Games that use the microphone will need it back on.
+
+### 3DS games with a broken icon
+
+Azahar only runs decrypted games. If a game shows a broken icon and won't start, check its header before assuming the file is bad.
+
+Fifty of our 51 games were already decrypted, but their headers still said "encrypted". The log only said `Failed to determine system mode (Error 8)`. The hashes stored in each game matched its contents, which proved that only the label was wrong. Setting the "no encryption" flag (`0x04` in the last byte of the NCCH flags, at offset `0x18F`) in a copy fixed it.
+
+This doesn't decrypt anything. If the hashes don't match, leave the file alone.
+
+## Set up PS2
+
+NetherSX2 has a setup wizard, and PS2 games won't start until it's done. Opening the app once isn't enough.
+
+1. Copy your PS2 BIOS to `/sdcard/Android/data/xyz.aethersx2.android/files/bios/`. The wizard then lists it, so you can skip the file picker.
+2. Go through the wizard: keep **Optimal/Safe**, select the BIOS, and add your `ROMs/ps2` folder.
+3. Open **Controller Settings > Controller Port 1 > Automatic Mapping** and choose **Odin Controller**, which is the Thor's built-in controls. Ours started out blank.
+4. In the **Touchscreen** tab, set **Touchscreen Controller View** to **None** to hide the touch buttons.
+
+Keep BIOS files out of `ROMs/ps2`. Cocoon listed ours as games.
 
 ## Control both screens
 
@@ -413,6 +435,8 @@ We forgot to record ours and had to pick a timeout.
 - Look, act, then look again. Don't chain taps from old coordinates.
 - Trust logs and file counts over what the screen seems to say.
 - Test the way the person will use it. A direct launch working doesn't prove the launcher works.
+- Look inside disk images before saying a game isn't there. We told the owner he had no 3DS games. He had 51, inside an SD card image that a normal file search can't see into.
+- An installed emulator isn't a working one. Launch a game on every system, or say plainly which ones you didn't.
 - Ask the person for help early. Being told where the settings button was saved a lot of guessing.
 
 **Long jobs**
@@ -424,7 +448,8 @@ We forgot to record ours and had to pick a timeout.
 ## What we didn't test
 
 - **Launched directly, not from Cocoon:** Game Boy Color, Game Boy Advance, NES, Nintendo 64, TurboGrafx-16, Neo Geo
-- **Not launched at all:** Dreamcast, PS2, PSP, Master System, Game Gear
+- **Not launched at all:** Dreamcast, PSP, Master System, Game Gear
+- Most individual games. We usually launched one or two per system
 - tShop, or the Thor's built-in root service
 - Long play sessions, save states, controller remapping, or performance
 - Any other Thor, firmware or launcher

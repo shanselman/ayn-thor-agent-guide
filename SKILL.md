@@ -26,9 +26,10 @@ For a new device, check whether a released version of [tShop](https://github.com
 3. **Copy games** into Cocoon's folder names before Cocoon's first run. Check for accidental nesting, and compare counts and sizes.
 4. **Install cores** in RetroArch with Online Updater > Core Downloader. Submit searches with Enter. Never sideload cores to shared storage.
 5. **Add platforms** in Cocoon and confirm each folder and player. Then rescan and check the counts.
-6. **Test.** Launch one game per system from Cocoon. Take several screenshots and confirm which display it opened on.
-7. **Clean up and scrape.** Remove approved duplicates, rescan, then scrape.
-8. **Finish.** Back up, turn off debug logging, restore the screen settings, and report what you did and didn't test.
+6. **Finish each standalone emulator's own setup:** BIOS, games folder, controls, and touch buttons hidden. NetherSX2 and Azahar both start with no controls mapped.
+7. **Test.** Launch one game per system from Cocoon. Take several screenshots and confirm which display it opened on.
+8. **Clean up and scrape.** Remove approved duplicates, rescan, then scrape.
+9. **Finish.** Back up, turn off debug logging, restore the screen settings, and report what you did and didn't test.
 
 ## Black screen
 
