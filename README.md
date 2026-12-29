@@ -24,6 +24,7 @@ It doesn't replace the community guides. For choosing emulators and general setu
 - [Copy the games](#copy-the-games)
 - [Install RetroArch cores](#install-retroarch-cores)
 - [Set up Cocoon](#set-up-cocoon)
+- [Set up DS and 3DS](#set-up-ds-and-3ds)
 - [Control both screens](#control-both-screens)
 - [Fix a black screen](#fix-a-black-screen)
 - [PlayStation discs](#playstation-discs)
@@ -66,6 +67,8 @@ adb shell settings put global stay_on_while_plugged_in 3
 | Flycast | Dreamcast | [Flycast releases](https://github.com/flyinghead/flycast) |
 | PPSSPP | PSP | [ppsspp.org](https://www.ppsspp.org/) |
 | NetherSX2 | PS2 | [NetherSX2-classic releases](https://github.com/Trixarian/NetherSX2-classic) |
+| WatermelonDS | Nintendo DS | [WatermelonDS releases](https://github.com/SapphireRhodonite/WatermelonDS) |
+| Azahar | Nintendo 3DS | [Azahar releases](https://github.com/azahar-emu/azahar) |
 
 NetherSX2 uses AetherSX2's package name, `xyz.aethersx2.android`, so Cocoon calls it AetherSX2. Open each app once before configuring it.
 
@@ -100,6 +103,7 @@ Cocoon identifies a system by its folder name. These are from the [official list
 | Game Boy Advance | `gba` | TurboGrafx-16 | `tg16` |
 | PlayStation | `psx` | PlayStation 2 | `ps2` |
 | PSP | `psp` | Sega 32X | `sega32x` |
+| Nintendo DS | `nds` | Nintendo 3DS | `n3ds` |
 
 Set the names **before** opening Cocoon. We renamed `PS1` to `psx` afterward, and Cocoon kept looking in the old folder.
 
@@ -191,7 +195,36 @@ These caught a case where the screen showed a new NES player but Cocoon hadn't s
 
 Scrape after the final rescan and cleanup. LaunchBox, IGDB and HowLongToBeat needed no account. SteamGridDB needs an API key and ScreenScraper needs an account. We found no TheGamesDB option.
 
-About 8,700 games took several hours and 4.7 GB. After a small rescan, Cocoon offers to scrape only the new games; 119 took under ten minutes.
+About 8,700 games took several hours and 4.7 GB. After a small rescan, Cocoon offers to scrape only the new games; 119 took under ten minutes. If you start from the Scrape page instead, check **Platform filter** and **Scrape type** first. Ours was set to redo everything.
+
+## Set up DS and 3DS
+
+These systems use both of the Thor's screens, with touch on the bottom one. We nearly finished without them, so put them on the list from the start.
+
+**DS: WatermelonDS 0.8.1**
+
+1. Open it and choose your `ROMs/nds` folder when it asks.
+2. Launch a game. It used both screens with no other setup.
+3. Check **Settings > Input > Key mapping**. It assumes an Xbox layout, so on a Thor with Nintendo-style buttons, A/B and X/Y come out swapped. Clear each one with its X before setting it, or it adds a second button instead.
+
+**3DS: Azahar 2127.1.1**
+
+1. During setup, allow file access, then choose a data folder (we used `/sdcard/Azahar`) and your `ROMs/n3ds` folder. Android won't let you pick the top level of storage. We skipped the notification, microphone and camera permissions.
+2. Close Azahar and set these in `config/config.ini`, inside the data folder:
+
+   ```
+   layout_option = 1
+   enable_secondary_display = 1
+   secondary_display_layout = 2
+   ```
+
+   That puts the 3DS top screen on top and its touch screen below. With `layout_option = 2`, the top screen also shows a small copy of the bottom one.
+3. Map the controls in its settings. Ours started out blank.
+4. Hide the touch buttons: press Back in a game, then **Overlay Options > Show Controller Overlay**.
+
+Then [add both platforms in Cocoon](#add-platforms-then-rescan) and rescan. Cocoon chose the right emulator for each.
+
+We launched a few DS games, and 3DS only with a free homebrew app.
 
 ## Control both screens
 
@@ -217,7 +250,7 @@ The first gives the short IDs for `input`. The second gives the long IDs for `sc
 - **Always pass `-d` to `input`.** Without it, taps can go to the wrong screen.
 - **`screencap -d 0` gave us an empty file.** It wants the long physical ID.
 - **On Windows, save the screenshot on the device and `adb pull` it.** Redirecting it with `>` in PowerShell corrupted the image.
-- **`uiautomator dump` failed.** Use screenshots.
+- **`uiautomator dump` failed in Cocoon.** It worked at times in Android's folder picker, but also hung. Use screenshots.
 - **Use a model that can see images.** We lost hours to OCR on a launcher that is mostly icons. With a vision model, the same menus took minutes.
 - **Cocoon's grid moves the selected icon.** The first tap selects and may scroll the grid. Take another screenshot before the second tap.
 - **Some buttons need two taps.** The first may only highlight the button. Check that the action really happened.
