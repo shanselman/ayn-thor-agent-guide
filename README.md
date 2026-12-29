@@ -110,7 +110,7 @@ Wait for the copy to finish, too. Cocoon's first-run setup only found one system
 - **Extra nested folder.** `adb push folder /sdcard/ROMs/psx` creates `psx/folder` if `psx` already exists. Push to a path that doesn't exist yet, or use `folder/.` as the source.
 - **Renames that only change case fail.** `mv PS2 ps2` gave "Invalid argument". Go through a temporary name: `mv PS2 tmp_ps2 && mv tmp_ps2 ps2`.
 - **Leftovers in game sets.** Ours included nested folders, text files and a Windows emulator. Clean the copy on the Thor, not your archive.
-- **32X games mixed in with Genesis.** Genesis Plus GX doesn't run `.32x` files. They belong in `sega32x`, with a core that supports 32X, such as PicoDrive.
+- **32X games mixed in with Genesis.** Genesis Plus GX doesn't run `.32x` files. They belong in `sega32x`, with a core that supports 32X. We moved ours there, installed PicoDrive, added Sega 32X in Cocoon and rescanned.
 
 Copying ran at about 30 to 36 MB/s over USB, or roughly half an hour for 60 GB.
 
@@ -129,6 +129,7 @@ RetroArch needs a "core", a plug-in for each system. **Install them inside Retro
 | TurboGrafx-16 | Beetle PCE FAST |
 | Neo Geo | FinalBurn Neo |
 | PlayStation | SwanStation |
+| Sega 32X | PicoDrive |
 
 Match the core to the player Cocoon shows for that platform. Similar names are easy to confuse: Snes9x has several older versions, and Genesis Plus GX has a "Wide" one.
 
@@ -167,7 +168,7 @@ These are separate steps. In Cocoon 3.13:
 
 1. Go to **Settings > Library & data > Platforms**.
 2. Tap the round button at the top right to open **Add platforms**. handholder documents the `Y` button on Library & data as another way in.
-3. Tap each system you want. You can choose several. Our agent saw no sign that a row was selected, but it was.
+3. Tap each system you want. You can choose several. A checkmark shows what's selected, and systems you've already added stay checked.
 4. Tap the confirm button in the title bar. Cocoon finds the matching folder and suggests a player.
 5. Check the folder and player for each one.
 6. Go to **Library & data > Rescan games** and start the scan.
@@ -219,8 +220,9 @@ The first gives the short IDs for `input`. The second gives the long IDs for `sc
 - **`uiautomator dump` failed.** Use screenshots.
 - **Use a model that can see images.** We lost hours to OCR on a launcher that is mostly icons. With a vision model, the same menus took minutes.
 - **Cocoon's grid moves the selected icon.** The first tap selects and may scroll the grid. Take another screenshot before the second tap.
+- **Some buttons need two taps.** The first may only highlight the button. Check that the action really happened.
 - **Swipe distances vary.** Scroll, look, and repeat instead of counting swipes.
-- **Send Start only when a game is in front.** In Cocoon, `keyevent 108` opens Settings.
+- **Send Start only when a game is in front.** In Cocoon, `keyevent 108` opens a menu instead.
 
 ### Games opening on the bottom screen
 
@@ -341,7 +343,7 @@ Our last cleanup removed 211 files, and Cocoon reported exactly 211 removed. We 
 
 ## Back up
 
-- **Cocoon:** Settings > Library & data > Backup. It saves to `/sdcard/Cocoon/backups/`. Pull it to your PC, and make a new one after big library changes.
+- **Cocoon:** Settings > Library & data > Backup. It saves to `/sdcard/Cocoon/backups/`. Pull it to your PC, and make a new one after big library changes. Check that a new folder appeared; our first tap only highlighted the button. Each backup's `manifest.json` lists sizes and SHA-256 checksums for its main data files, so you can verify the copy.
 - **Artwork isn't included.** It's in `/sdcard/Cocoon/downloaded_media`.
 - **RetroArch saves** are in `/sdcard/RetroArch/saves` and `/sdcard/RetroArch/states`.
 
@@ -389,7 +391,7 @@ We forgot to record ours and had to pick a timeout.
 ## What we didn't test
 
 - **Launched directly, not from Cocoon:** Game Boy Color, Game Boy Advance, NES, Nintendo 64, TurboGrafx-16, Neo Geo
-- **Not launched at all:** Dreamcast, PS2, PSP, Master System, Game Gear, 32X
+- **Not launched at all:** Dreamcast, PS2, PSP, Master System, Game Gear
 - tShop, or the Thor's built-in root service
 - Long play sessions, save states, controller remapping, or performance
 - Any other Thor, firmware or launcher
