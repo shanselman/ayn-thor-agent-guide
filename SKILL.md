@@ -56,6 +56,8 @@ Don't pick a cause from the symptom alone. A missing core and issue #20131 look 
 
 Run `python scripts/check_ps1_images.py <folder>`. It only reads files. Treat its output as things to check, then boot the game to confirm.
 
+Count the discs of every multi-disc game against its source, and write one `.m3u` per game before the user starts playing. Set SwanStation to the software renderer for all games. See "PlayStation discs" in the README.
+
 ## Handoff
 
 If the job runs long, keep a file with the current state and next step. Mark each finding as **verified** or **suspected**, with the evidence.

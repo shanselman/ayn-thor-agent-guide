@@ -360,6 +360,7 @@ python scripts/check_ps1_images.py /path/to/psx
 
 | Problem | What we saw | Fix |
 |---|---|---|
+| Disc missing | Final Fantasy VIII lost Disc 4 with no error. The script doesn't check for this | Compare with the number of discs in the `.pbp` |
 | Empty `.bin` | Conversion failed quietly | Find a better source |
 | Impossible track positions in the `.cue` | One game dropped to the PlayStation's own menu | Keep only the data track; see below |
 | CD audio missing | About 16 games are short of music tracks | A complete disc image; the games still have all their data |
@@ -376,17 +377,36 @@ FILE "Game.bin" BINARY
 
 Four of our games needed this, and all four then booted. **Don't do it to a disc with valid audio tracks**, because it removes the music.
 
-### Lines across the screen
+### Black boxes, missing textures or lines
 
-*Mega Man 8* showed thin horizontal lines with SwanStation's default renderer. The software renderer fixed it. To set it for one game, create `/sdcard/RetroArch/config/SwanStation/<game file name without extension>.opt`:
+Use SwanStation's software renderer for every PS1 game. With its default OpenGL renderer on the Thor, *Final Fantasy Tactics* showed solid black boxes instead of graphics, and *Mega Man 8* had thin horizontal lines. Software rendering fixed both. Others report similar OpenGL problems ([#178](https://github.com/libretro/swanstation/issues/178), [#175](https://github.com/libretro/swanstation/issues/175)).
+
+Close RetroArch, then change this line in `/sdcard/RetroArch/config/SwanStation/SwanStation.opt`:
 
 ```
 swanstation_GPU_Renderer = "Software"
 ```
 
+The file appears after you first run a PS1 game. Software rendering stays at the PS1's original resolution, so you can't upscale. We first fixed only the game where we saw lines, and the owner then found the problem in others. Apply it to all of them.
+
 ### Multi-disc games
 
-Cocoon supports `.m3u` playlists, which show a multi-disc game as one entry. We didn't set these up, so each disc is listed separately.
+Without a playlist, RetroArch can only see the disc you opened, so there's nothing to swap to. Create one `.m3u` text file per game, next to the discs:
+
+```
+Final Fantasy VIII - Disc 1.cue
+Final Fantasy VIII - Disc 2.cue
+Final Fantasy VIII - Disc 3.cue
+Final Fantasy VIII - Disc 4.cue
+```
+
+Then rescan. Cocoon replaced our 18 separate discs with seven games.
+
+To change discs in a game, tap the RetroArch icon on the lower screen, then **Disc Control > Current Disc Index**, and pick the disc. It's inserted straight away.
+
+Set this up before anyone starts playing. RetroArch names save files after the file you open, so a save made from a single disc won't appear in the playlist version unless you rename it.
+
+**Count the discs after converting.** A `.pbp` can hold up to five. PSXPackager gave us three of the four *Final Fantasy VIII* discs without an error, and we didn't notice until the owner tried to change discs.
 
 ## Remove duplicates safely
 
