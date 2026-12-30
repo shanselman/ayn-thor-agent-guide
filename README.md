@@ -26,6 +26,7 @@ It doesn't replace the community guides. For choosing emulators and general setu
 - [Set up Cocoon](#set-up-cocoon)
 - [Set up DS and 3DS](#set-up-ds-and-3ds)
 - [Set up PS2](#set-up-ps2)
+- [Dreamcast and PSP](#dreamcast-and-psp)
 - [Control both screens](#control-both-screens)
 - [Fix a black screen](#fix-a-black-screen)
 - [PlayStation discs](#playstation-discs)
@@ -248,7 +249,15 @@ NetherSX2 has a setup wizard, and PS2 games won't start until it's done. Opening
 
 Keep BIOS files out of `ROMs/ps2`. Cocoon listed ours as games.
 
+## Dreamcast and PSP
+
+Both started from Cocoon without extra setup. Flycast ran Crazy Taxi 2 without a BIOS, and its controls were already mapped. We couldn't copy a BIOS into its data folder with adb ("Permission denied").
+
+PPSSPP kept its saves in private storage, where adb can't back them up.
+
 ## Control both screens
+
+**Button presses go to the screen you touched last.** If a game ignores the buttons, tap the top screen. Agents hit this often, because launching a game from Cocoon means tapping the bottom one. Check with `adb shell "dumpsys input | grep FocusedDisplayId"`; the top screen is 0.
 
 The top screen is Android's main display. Cocoon shows its grid on the bottom one, so an agent needs to see and tap both.
 
@@ -448,7 +457,6 @@ We forgot to record ours and had to pick a timeout.
 ## What we didn't test
 
 - **Launched directly, not from Cocoon:** Game Boy Color, Game Boy Advance, NES, Nintendo 64, TurboGrafx-16, Neo Geo
-- **Not launched at all:** Dreamcast, PSP, Master System, Game Gear
 - Most individual games. We usually launched one or two per system
 - tShop, or the Thor's built-in root service
 - Long play sessions, save states, controller remapping, or performance
