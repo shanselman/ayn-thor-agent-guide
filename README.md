@@ -13,8 +13,6 @@ It doesn't replace the community guides. For choosing emulators and general setu
 
 **Tested on:** one Ayn Thor (Android 13, not rooted), Cocoon beta 3.13, and RetroArch 1.22.2 nightly built December 23, 2026. Menus, display IDs and app behavior may differ on other versions.
 
-**Games and BIOS files:** bring your own legally obtained copies. This repo contains none and doesn't say where to get them.
-
 ## Contents
 
 - [The short version](#the-short-version)
@@ -486,4 +484,4 @@ Corrections and results from other setups are welcome. Please include your firmw
 
 ## License
 
-[MIT](LICENSE). Not affiliated with AYN, Cocoon, RetroArch or any emulator project.
+[MIT](LICENSE).

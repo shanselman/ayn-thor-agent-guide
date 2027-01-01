@@ -9,7 +9,6 @@ Read `README.md` in this folder for commands, tables and background. This file i
 
 ## Rules
 
-- Use only games and BIOS files the user already has. Never download them.
 - Treat the user's game archive as read-only unless they say otherwise.
 - Get approval before deleting. Check each file against the archive first.
 - Get apps from their official sources. Apply firmware only through the device's own updater.
