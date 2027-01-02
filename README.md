@@ -78,13 +78,14 @@ Apply firmware only through the Thor's own updater.
 
 [tShop](https://github.com/tshop-app/tshop) installs and updates handheld apps, including Cocoon, RetroArch, PPSSPP and many dual-screen apps. It doesn't provide games.
 
-Its `main` branch can also set up emulators as it installs them: game folders, BIOS files, controls, and a starter set of RetroArch cores. That covers much of this guide. As of December 29, 2026, it was too new to be in a release (the latest was v0.6.1), and [its testing was still in progress](https://github.com/tshop-app/tshop/issues/151). Check the release notes for auto-configuration before relying on it.
+Its `main` branch can also set up emulators as it installs them: game folders, BIOS files, controls, and a starter set of RetroArch cores. That covers much of this guide. As of January 1, 2027, it wasn't in a release yet (the latest was v0.6.1), and [its testing was still in progress](https://github.com/tshop-app/tshop/issues/151). Check the release notes for auto-configuration before relying on it.
 
 We read the code but haven't run it. From the code:
 
 - **It's meant for new installs.** Updating an app leaves its settings alone.
 - **Don't reinstall a RetroArch you've already set up** just to get this. It writes a new `retroarch.cfg`. Back up first if you do.
-- **Check TurboGrafx-16.** tShop installs Beetle PCE, and Cocoon defaults to Beetle PCE FAST. Install the FAST core, or change the player in Cocoon.
+- **Cocoon's TurboGrafx-16 core and folder names are covered** on `main` since December 31, 2026. Releases up to v0.6.1 don't have this.
+- **It doesn't set a PS1 renderer** ([reported](https://github.com/tshop-app/tshop/issues/170)). See [Black boxes, missing textures or lines](#black-boxes-missing-textures-or-lines).
 - **You still need to set up Cocoon** and add your platforms.
 
 ## Copy the games
@@ -251,7 +252,9 @@ Keep BIOS files out of `ROMs/ps2`. Cocoon listed ours as games.
 
 Both started from Cocoon without extra setup. Flycast ran Crazy Taxi 2 without a BIOS, and its controls were already mapped. We couldn't copy a BIOS into its data folder with adb ("Permission denied").
 
-PPSSPP kept its saves in private storage, where adb can't back them up.
+**PSP saves:** PPSSPP asks where to keep its data the first time it runs. Choose **Create or Choose a PSP folder** and pick a normal folder, not **Use App Private Data**, which is deleted if you uninstall PPSSPP. We used `Documents`, so saves are in `/sdcard/Documents/PSP/SAVEDATA`, where adb can copy them. To check yours, open **Settings > System > Memory Stick folder**.
+
+An earlier version of this guide said PPSSPP's saves couldn't be backed up. That was wrong. We had looked in the wrong folder.
 
 ## Control both screens
 
@@ -400,7 +403,7 @@ Final Fantasy VIII - Disc 4.cue
 
 Then rescan. Cocoon replaced our 18 separate discs with seven games.
 
-To change discs in a game, tap the RetroArch icon on the lower screen, then **Disc Control > Current Disc Index**, and pick the disc. It's inserted straight away.
+To change discs in a game, tap the RetroArch icon on the lower screen, then **Disc Control > Current Disc Index**, and pick the disc. On our December 2026 nightly it's inserted straight away. On stable 1.22.2, choose **Eject Disc** first, then pick the disc, then insert it. That's from RetroArch's code; we only ran the nightly.
 
 Set this up before anyone starts playing. RetroArch names save files after the file you open, so a save made from a single disc won't appear in the playlist version unless you rename it.
 
@@ -428,6 +431,9 @@ Our last cleanup removed 211 files, and Cocoon reported exactly 211 removed. We 
 - **Cocoon:** Settings > Library & data > Backup. It saves to `/sdcard/Cocoon/backups/`. Pull it to your PC, and make a new one after big library changes. Check that a new folder appeared; our first tap only highlighted the button. Each backup's `manifest.json` lists sizes and SHA-256 checksums for its main data files, so you can verify the copy.
 - **Artwork isn't included.** It's in `/sdcard/Cocoon/downloaded_media`.
 - **RetroArch saves** are in `/sdcard/RetroArch/saves` and `/sdcard/RetroArch/states`.
+- **Standalone emulators** each keep their own. Ours were: PSP in `/sdcard/Documents/PSP`, 3DS in `/sdcard/Azahar`, DS as `.sav` files beside the games, PS2 in `/sdcard/Android/data/xyz.aethersx2.android/files/memcards`, and Dreamcast in `/sdcard/Android/data/com.flycast.emulator/files/data`.
+
+**Test a save, not just a launch.** Save in a game, force-stop the emulator, reopen it and check that the save loads. Then find the file and copy it. We borrowed this from tShop's [test checklist](https://github.com/tshop-app/tshop/issues/151), which also reboots before reloading. We've only done it for PSP.
 
 ## Before you unplug
 
@@ -453,6 +459,7 @@ We forgot to record ours and had to pick a timeout.
 
 - A bug report that matches your symptoms is a lead. It isn't proof.
 - Before trusting a failed test, check its inputs. Ours had a missing file and logging turned off.
+- Two builds can report the same version number. RetroArch nightlies still say 1.22.2, and one behaves differently from stable 1.22.2. Record the build date too.
 - Copying a file somewhere doesn't mean the app uses it. Check the path the app actually asks for.
 - Change one thing at a time, and check that the change was really applied.
 - One black screenshot might be a fade between scenes. Take a few.
