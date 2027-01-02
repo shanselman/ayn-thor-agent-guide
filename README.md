@@ -289,6 +289,23 @@ The first gives the short IDs for `input`. The second gives the long IDs for `sc
 - **Swipe distances vary.** Scroll, look, and repeat instead of counting swipes.
 - **Send Start only when a game is in front.** In Cocoon, `keyevent 108` opens a menu instead.
 
+### RetroArch button shortcuts
+
+These let you save, load and quit without the touch menu. Close RetroArch, back up `/sdcard/Android/data/com.retroarch.aarch64/files/retroarch.cfg`, then change these lines in it:
+
+```
+input_enable_hotkey_btn = "109"
+input_save_state_btn = "103"
+input_load_state_btn = "102"
+input_exit_emulator_btn = "108"
+```
+
+- **Select + R1:** save state
+- **Select + L1:** load state
+- **Select + Start, twice:** quit. RetroArch asks for the second press to prevent accidents.
+
+We tested them in one SNES game. The idea and the combinations come from tShop, which follows EmuDeck. A save state is a snapshot, so loading one discards anything since. Keep using the game's own saves too.
+
 ### Games opening on the bottom screen
 
 Early on, some games opened on the bottom screen. It didn't happen in our tests after we installed the cores, though we didn't prove the two were connected. If you see it, long-press the app icon and choose **Screen Launch > Top Screen**, the fix the Thor guides give.
